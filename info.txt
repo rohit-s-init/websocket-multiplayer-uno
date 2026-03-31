@@ -1,0 +1,76 @@
+here the update method works only for f=clients to make it work in the server side update the arrays ar remove request is sent
+
+how it works
+1) first if sends request from one client 
+
+ex this one 
+-----------------------from serverside ---------------------------------------
+app.post("/removeCard", (req, res) => {
+    console.log("-------------------------------------------Sir_I_got_a_request_for_update-------------------------------")
+    let data = JSON.parse(req.body);
+
+    console.log("body of request is as follows")
+    console.log(data)
+    for (let j = 0; j < plrs.length; j++) {
+        // plrs[j].update = {
+        //     id: data.id,
+        //     cardId: data.cardId,
+        //     index: data.index,
+        // }
+        plrUpdates[plrs[j].id] = {
+            type: "removeCard",
+            id: data.id,
+            cardId: data.cardId,
+            index: data.index,
+            gameId: data.gameId,
+
+        }
+    }
+    // console.log(plrs)
+
+    res.send(JSON.stringify({
+        message: "data recieved at server sending others for update",
+    }));
+})
+-------------------------------------------from client side---------------------------------------------------------
+let xml = new XMLHttpRequest();
+                xml.open("POST", "http://localhost:1000/removeCard")
+                xml.send(JSON.stringify({
+                    id: gameId,
+                    cardId: currPlr.cardsArr[j - 1],
+                    index: (j - 1),
+                    gameId: gameId,
+
+                }))
+
+                xml.onload = () => {
+                    console.log(xml.response);
+                }
+----------------------------------------------------------------------------------------------------------------------------
+in this example we are sending request from client 
+first we generate the json string from the class like thisJSON.stringify({
+                    id: gameId,
+                    cardId: currPlr.cardsArr[j - 1],
+                    index: (j - 1),
+                    gameId: gameId,
+
+                }
+then we send the json to server
+
+2)once the json is sent to server server reads it and make a update method for all active players
+for that purpose we have defined a function 
+function setPlrsForUpdate(obj) {
+
+    for (let j = 0; j < plrs.length; j++) {
+        plrUpdates[plrs[j].id] = obj;
+    }
+
+}
+
+3) whne the pkayer asssk for response we pass this update with the player and then immediately make it unidentified (for not recursively calling update)
+
+
+for this purpose we are using array of updates of players
+any new uppdate will be passed to the array and then removed when sent to the client having that specific id
+
+ 

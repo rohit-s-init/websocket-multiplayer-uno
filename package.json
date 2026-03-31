@@ -1,0 +1,14 @@
+{
+  "name": "uno_js",
+  "version": "1.0.0",
+  "description": "it is a simple uno project ",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Rohit Sawant",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

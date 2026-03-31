@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #board {
+            background-color: rgb(120, 96, 143);
+            width: 800px;
+            height: 800px;
+            display: block;
+            margin: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="board" width="800px" height="800px"></canvas>
+    <img src="uno_assets_2d/PNGs/large/card_back_alt_large.png" alt="" id="cardBack">;
+
+
+
+    <img id="blue-0" src="uno_assets_2d/PNGs/large/blue_0_large.png" alt="blue_0_large">
+    <img id="blue-1" src="uno_assets_2d/PNGs/large/blue_1_large.png" alt="blue_1_large">
+    <img id="blue-2" src="uno_assets_2d/PNGs/large/blue_2_large.png" alt="blue_2_large">
+    <img id="blue-3" src="uno_assets_2d/PNGs/large/blue_3_large.png" alt="blue_3_large">
+    <img id="blue-4" src="uno_assets_2d/PNGs/large/blue_4_large.png" alt="blue_4_large">
+    <img id="blue-5" src="uno_assets_2d/PNGs/large/blue_5_large.png" alt="blue_5_large">
+    <img id="blue-6" src="uno_assets_2d/PNGs/large/blue_6_large.png" alt="blue_6_large">
+    <img id="blue-7" src="uno_assets_2d/PNGs/large/blue_7_large.png" alt="blue_7_large">
+    <img id="blue-8" src="uno_assets_2d/PNGs/large/blue_8_large.png" alt="blue_8_large">
+    <img id="blue-9" src="uno_assets_2d/PNGs/large/blue_9_large.png" alt="blue_9_large">
+    <img id="blue-picker" src="uno_assets_2d/PNGs/large/blue_picker_large.png" alt="blue_picker_large">
+    <img id="blue-reverse" src="uno_assets_2d/PNGs/large/blue_reverse_large.png" alt="blue_reverse_large">
+    <img id="blue-skip" src="uno_assets_2d/PNGs/large/blue_skip_large.png" alt="blue_skip_large">
+    <img id="card-back-alt" src="uno_assets_2d/PNGs/large/card_back_alt_large.png" alt="card_back_alt_large">
+    <img id="card-back" src="uno_assets_2d/PNGs/large/card_back_large.png" alt="card_back_large">
+    <img id="green-0" src="uno_assets_2d/PNGs/large/green_0_large.png" alt="green_0_large">
+    <img id="green-1" src="uno_assets_2d/PNGs/large/green_1_large.png" alt="green_1_large">
+    <img id="green-2" src="uno_assets_2d/PNGs/large/green_2_large.png" alt="green_2_large">
+    <img id="green-3" src="uno_assets_2d/PNGs/large/green_3_large.png" alt="green_3_large">
+    <img id="green-4" src="uno_assets_2d/PNGs/large/green_4_large.png" alt="green_4_large">
+    <img id="green-5" src="uno_assets_2d/PNGs/large/green_5_large.png" alt="green_5_large">
+    <img id="green-6" src="uno_assets_2d/PNGs/large/green_6_large.png" alt="green_6_large">
+    <img id="green-7" src="uno_assets_2d/PNGs/large/green_7_large.png" alt="green_7_large">
+    <img id="green-8" src="uno_assets_2d/PNGs/large/green_8_large.png" alt="green_8_large">
+    <img id="green-9" src="uno_assets_2d/PNGs/large/green_9_large.png" alt="green_9_large">
+    <img id="green-picker" src="uno_assets_2d/PNGs/large/green_picker_large.png" alt="green_picker_large">
+    <img id="green-reverse" src="uno_assets_2d/PNGs/large/green_reverse_large.png" alt="green_reverse_large">
+    <img id="green-skip" src="uno_assets_2d/PNGs/large/green_skip_large.png" alt="green_skip_large">
+    <img id="red-0" src="uno_assets_2d/PNGs/large/red_0_large.png" alt="red_0_large">
+    <img id="red-1" src="uno_assets_2d/PNGs/large/red_1_large.png" alt="red_1_large">
+    <img id="red-2" src="uno_assets_2d/PNGs/large/red_2_large.png" alt="red_2_large">
+    <img id="red-3" src="uno_assets_2d/PNGs/large/red_3_large.png" alt="red_3_large">
+    <img id="red-4" src="uno_assets_2d/PNGs/large/red_4_large.png" alt="red_4_large">
+    <img id="red-5" src="uno_assets_2d/PNGs/large/red_5_large.png" alt="red_5_large">
+    <img id="red-6" src="uno_assets_2d/PNGs/large/red_6_large.png" alt="red_6_large">
+    <img id="red-7" src="uno_assets_2d/PNGs/large/red_7_large.png" alt="red_7_large">
+    <img id="red-8" src="uno_assets_2d/PNGs/large/red_8_large.png" alt="red_8_large">
+    <img id="red-9" src="uno_assets_2d/PNGs/large/red_9_large.png" alt="red_9_large">
+    <img id="red-picker" src="uno_assets_2d/PNGs/large/red_picker_large.png" alt="red_picker_large">
+    <img id="red-reverse" src="uno_assets_2d/PNGs/large/red_reverse_large.png" alt="red_reverse_large">
+    <img id="red-skip" src="uno_assets_2d/PNGs/large/red_skip_large.png" alt="red_skip_large">
+    <img id="wild-color-changer" src="uno_assets_2d/PNGs/large/wild_colora_changer_large.png" alt="wild_colora_changer_large">
+    <img id="wild-pick-four" src="uno_assets_2d/PNGs/large/wild_pick_four_large.png" alt="wild_pick_four_large">
+    <img id="yellow-0" src="uno_assets_2d/PNGs/large/yellow_0_large.png" alt="yellow_0_large">
+    <img id="yellow-1" src="uno_assets_2d/PNGs/large/yellow_1_large.png" alt="yellow_1_large">
+    <img id="yellow-2" src="uno_assets_2d/PNGs/large/yellow_2_large.png" alt="yellow_2_large">
+    <img id="yellow-3" src="uno_assets_2d/PNGs/large/yellow_3_large.png" alt="yellow_3_large">
+    <img id="yellow-4" src="uno_assets_2d/PNGs/large/yellow_4_large.png" alt="yellow_4_large">
+    <img id="yellow-5" src="uno_assets_2d/PNGs/large/yellow_5_large.png" alt="yellow_5_large">
+    <img id="yellow-6" src="uno_assets_2d/PNGs/large/yellow_6_large.png" alt="yellow_6_large">
+    <img id="yellow-7" src="uno_assets_2d/PNGs/large/yellow_7_large.png" alt="yellow_7_large">
+    <img id="yellow-8" src="uno_assets_2d/PNGs/large/yellow_8_large.png" alt="yellow_8_large">
+    <img id="yellow-9" src="uno_assets_2d/PNGs/large/yellow_9_large.png" alt="yellow_9_large">
+    <img id="yellow-picker" src="uno_assets_2d/PNGs/large/yellow_picker_large.png" alt="yellow_picker_large">
+    <img id="yellow-reverse" src="uno_assets_2d/PNGs/large/yellow_reverse_large.png" alt="yellow_reverse_large">
+    <img id="yellow-skip" src="uno_assets_2d/PNGs/large/yellow_skip_large.png" alt="yellow_skip_large">
+
+    
+
+</body>
+<script type="module" src="main.js"></script>
+<!-- <script src="Player.js" ></script> -->
+<script type="module" src="Player.js"></script>
+<script type="module" src="CurrentPlayer.js"></script>
+
+</html>
